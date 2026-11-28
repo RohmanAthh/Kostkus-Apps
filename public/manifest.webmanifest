@@ -1,0 +1,9 @@
+{
+  "name": "Kostkus",
+  "short_name": "Kostkus",
+  "description": "Sistem manajemen hunian kost untuk pengelola dan penghuni.",
+  "start_url": "/login",
+  "display": "standalone",
+  "background_color": "#F8F9FB",
+  "theme_color": "#111524"
+}
