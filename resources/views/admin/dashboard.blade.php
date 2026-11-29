@@ -272,11 +272,11 @@ async function renderRooms(root, q = '', page = 1) {
                     `).join('')}
                 </tbody>
             </table>
-            ${pager(res.meta, 'goRoomsPage')}
+            ${pager(res.meta, 'goResidentsPage')}
         </div>
     `;
 }
-function goRoomsPage(p) { renderRooms(document.getElementById('appContent'), state.roomQuery || '', p); }
+function goResidentsPage(p) { renderResidents(document.getElementById('appContent'), state.resActive ?? true, p); }
 function openRoomModal() {
     openModal('Tambah Unit Kamar', `
         <form onsubmit="submitRoom(event)" class="space-y-4">
@@ -336,11 +336,11 @@ async function renderResidents(root, active = true, page = 1) {
                     `).join('')}
                 </tbody>
             </table>
-            ${pager(res.meta, 'goRoomsPage')}
+            ${pager(res.meta, 'goResidentsPage')}
         </div>
     `;
 }
-function goRoomsPage(p) { renderRooms(document.getElementById('appContent'), state.roomQuery || '', p); }
+function goResidentsPage(p) { renderResidents(document.getElementById('appContent'), state.resActive ?? true, p); }
 function openOnboardModal() {
     const opts = (state.availableRooms || []).map(r => `<option value="${r.id}">${r.room_number} (${rp(r.monthly_price)})</option>`).join('');
     openModal('Registrasi Penghuni Baru', opts ? `
@@ -415,11 +415,11 @@ async function renderFinance(root, page = 1) {
                     `).join('')}
                 </tbody>
             </table>
-            ${pager(res.meta, 'goRoomsPage')}
+            ${pager(res.meta, 'goResidentsPage')}
         </div>
     `;
 }
-function goRoomsPage(p) { renderRooms(document.getElementById('appContent'), state.roomQuery || '', p); }
+function goResidentsPage(p) { renderResidents(document.getElementById('appContent'), state.resActive ?? true, p); }
 async function verifyPay(id, action) {
     const rejection_reason = action === 'reject' ? prompt('Alasan penolakan:') : null;
     if (action === 'reject' && !rejection_reason) return;
