@@ -272,11 +272,11 @@ async function renderRooms(root, q = '', page = 1) {
                     `).join('')}
                 </tbody>
             </table>
-            ${pager(res.meta, 'goResidentsPage')}
+            ${pager(res.meta, 'goRoomsPage')}
         </div>
     `;
 }
-function goResidentsPage(p) { renderResidents(document.getElementById('appContent'), state.resActive ?? true, p); }
+function goRoomsPage(p) { renderRooms(document.getElementById('appContent'), state.roomQuery || '', p); }
 function openRoomModal() {
     openModal('Tambah Unit Kamar', `
         <form onsubmit="submitRoom(event)" class="space-y-4">
@@ -415,11 +415,11 @@ async function renderFinance(root, page = 1) {
                     `).join('')}
                 </tbody>
             </table>
-            ${pager(res.meta, 'goResidentsPage')}
+            ${pager(pays.meta, 'goFinancePage')}
         </div>
     `;
 }
-function goResidentsPage(p) { renderResidents(document.getElementById('appContent'), state.resActive ?? true, p); }
+function goFinancePage(p) { renderFinance(document.getElementById('appContent'), p); }
 async function verifyPay(id, action) {
     const rejection_reason = action === 'reject' ? prompt('Alasan penolakan:') : null;
     if (action === 'reject' && !rejection_reason) return;
